@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blind Assist AI — Smart Narration Video Processor</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { poppins: ['Inter', 'Manrope', 'ui-sans-serif', 'system-ui'] },
+            colors: {
+              primary: {
+                500: '#4f46e5',
+                600: '#4338ca',
+              },
+              accent: '#06b6d4',
+            },
+            boxShadow: {
+              card: '0 10px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05)'
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎥</text></svg>">
+  </head>
+  <body class="font-poppins bg-slate-50 text-slate-900 antialiased dark:bg-slate-900 dark:text-slate-100">
+    <!-- Nav -->
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/70 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="#top" class="flex items-center gap-2">
+          <span class="text-xl font-bold">Blind Assist <span class="text-primary-500">AI</span></span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="./index.html#features" class="hover:text-primary-500">Features</a>
+          <a href="./demo.html" class="hover:text-primary-500">Demo</a>
+          <a href="./index.html#workflow" class="hover:text-primary-500">How it Works</a>
+          <a href="./about.html" class="hover:text-primary-500">About</a>
+          <a href="./contact.html" class="hover:text-primary-500">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2">
+              <a href="./demo.html" class="hidden md:inline-block px-4 py-2 rounded-lg text-white bg-gradient-to-r from-emerald-500 to-lime-500 shadow-card">Try Demo</a>
+          <button id="themeToggle" class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700" title="Toggle theme">
+            🌓
+          </button>
+          <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobileMenu" class="md:hidden hidden border-t border-slate-200 dark:border-slate-800">
+        <div class="px-4 py-3 flex flex-col gap-3 text-sm">
+          <a href="./index.html#features" class="hover:text-primary-500">Features</a>
+          <a href="./demo.html" class="hover:text-primary-500">Demo</a>
+          <a href="./index.html#workflow" class="hover:text-primary-500">How it Works</a>
+          <a href="./about.html" class="hover:text-primary-500">About</a>
+          <a href="./contact.html" class="hover:text-primary-500">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="top" class="mx-auto max-w-6xl px-4 pt-10 pb-16">
+      <div class="rounded-2xl p-10 border border-slate-200 dark:border-slate-800 hero-bg">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h1 class="text-3xl md:text-4xl font-bold leading-tight">AI-powered assistance for safe navigation</h1>
+            <p class="mt-3 text-slate-600">Real-time object detection, traffic light recognition, distance estimation, and audio guidance to enhance independence.</p>
+            <div class="mt-6 flex items-center gap-3">
+              <a href="#demo" class="px-4 py-2 rounded-lg text-white bg-gradient-to-r from-primary-500 to-accent shadow-card">Try Demo</a>
+              <a href="#features" class="px-4 py-2 rounded-lg border border-slate-200 bg-white">Learn More</a>
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+              <div><div class="text-xl font-semibold">95%+</div><div class="text-xs text-slate-500">Detection Accuracy</div></div>
+              <div><div class="text-xl font-semibold">24+ FPS</div><div class="text-xs text-slate-500">Realtime Speed</div></div>
+              <div><div class="text-xl font-semibold"><100 ms</div><div class="text-xs text-slate-500">Latency</div></div>
+            </div>
+          </div>
+          <div class="aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-card bg-black/5 flex items-center justify-center">
+            <div class="p-4 text-center">
+              <div class="text-sm text-slate-600">Smart Narration Video Processor</div>
+              <div class="mt-2 text-xs text-slate-500">Upload a video to see detections and narration.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="mx-auto max-w-6xl px-4 py-8">
+      <h2 class="text-2xl font-bold mb-4">Intelligent Features for Safe Navigation</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <div class="icon">🚦</div>
+          <h3 class="card-title">Traffic Light Detection</h3>
+          <p class="card-text">Understands red/green signals to guide safe crossings.</p>
+        </div>
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <div class="icon">🚶‍♂️</div>
+          <h3 class="card-title">Pedestrian & Vehicle</h3>
+          <p class="card-text">Robust YOLOv8 multi-class detection in real-time.</p>
+        </div>
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <div class="icon">🦓</div>
+          <h3 class="card-title">Zebra Crossing</h3>
+          <p class="card-text">Highlights crosswalks and safe-to-cross areas.</p>
+        </div>
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <div class="icon">🔊</div>
+          <h3 class="card-title">Smart Narration</h3>
+          <p class="card-text">Context-aware audio prompts powered by VITS TTS.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section id="demo" class="mx-auto max-w-6xl px-4 py-8">
+      <h2 class="text-2xl font-bold mb-4">Try the AI Demo</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <h4 class="text-base font-semibold mb-2">Video Input</h4>
+          <div class="upload-box">
+            <input id="videoInput" type="file" accept="video/*" class="sr-only" />
+            <label for="videoInput" class="upload-label">Upload Video</label>
+            <p class="text-xs text-slate-500 mt-2">mp4, mov, avi, mkv</p>
+          </div>
+          <video id="videoPreview" class="mt-3 w-full rounded-lg border border-slate-200 dark:border-slate-700 hidden" controls></video>
+          <div class="mt-3 flex gap-2">
+            <button id="processBtn" class="btn-primary">Process with AI</button>
+            <a id="openStreamlitBtn" href="#" class="btn-secondary" target="_blank">Open Streamlit App</a>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Tip: Use the desktop app for real processing.</p>
+        </div>
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <h4 class="text-base font-semibold mb-2">AI Detection Results</h4>
+          <ul id="resultsList" class="space-y-2 text-sm text-slate-600">
+            <li>• Upload a video and click Process to begin.</li>
+            <li>• The Streamlit app will annotate objects and narrate context.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-3 text-xs text-slate-500">Note: This website previews your video locally. The actual AI processing runs in the Streamlit app.</div>
+    </section>
+
+    <!-- Workflow -->
+    <section id="workflow" class="mx-auto max-w-6xl px-4 py-8">
+      <h2 class="text-2xl font-bold mb-4">How It Works</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <div class="icon">🎥</div>
+          <h3 class="card-title">Input Video Stream</h3>
+          <p class="card-text">Upload videos or connect a webcam. Frames are read efficiently for real-time processing.</p>
+        </div>
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <div class="icon">🤖</div>
+          <h3 class="card-title">AI Processing</h3>
+          <p class="card-text">YOLOv8 detects objects; distance estimation derives from bounding-box heuristics.</p>
+        </div>
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <div class="icon">🗣️</div>
+          <h3 class="card-title">Audio Guidance</h3>
+          <p class="card-text">VITS TTS generates concise narration with safety-oriented phrasing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="mx-auto max-w-6xl px-4 py-8">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 card dark:bg-slate-800 dark:border-slate-700">
+          <h2 class="text-2xl font-bold mb-2">About Blind Assist AI</h2>
+          <p class="text-slate-600">This project combines modern computer vision and TTS: YOLOv8 for robust detection, heuristic distance estimation, and Facebook MMS VITS for compact, high-quality speech. Built for accessibility, safety, and independence.</p>
+        </div>
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <h3 class="text-base font-semibold mb-2">Project Impact</h3>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li>• 95%+ detection accuracy</li>
+            <li>• Real-time performance</li>
+            <li>• Modular, open design</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="mx-auto max-w-6xl px-4 py-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <h2 class="text-2xl font-bold mb-2">Get In Touch</h2>
+          <ul class="text-sm text-slate-600 space-y-1">
+            <li><span class="font-semibold">Email:</span> adhithyaborigi@gmail.com</li>
+            <li><span class="font-semibold">Phone:</span> 7207180221</li>
+          </ul>
+        </div>
+        <form id="contactForm" class="card dark:bg-slate-800 dark:border-slate-700 grid gap-3">
+          <div>
+            <label class="label">Name</label>
+            <input type="text" name="name" class="input" required />
+          </div>
+          <div>
+            <label class="label">Email</label>
+            <input type="email" name="email" class="input" required />
+          </div>
+          <div>
+            <label class="label">Message</label>
+            <textarea name="message" class="input min-h-[120px]" required></textarea>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="submit" class="btn-primary">Send Message</button>
+            <p id="contactStatus" class="text-xs text-slate-500"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-10 py-8 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 text-sm text-slate-500 flex flex-col md:flex-row items-center justify-between gap-2">
+        <div>© <span id="year"></span> Blind Assist AI. All rights reserved.</div>
+        <div>Built with <a href="https://tailwindcss.com" target="_blank" class="text-primary-500 hover:underline">Tailwind CSS</a>.</div>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+
+

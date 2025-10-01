@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — Blind Assist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="font-poppins bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 antialiased">
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/70 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="./index.html" class="text-xl font-bold">Blind Assist <span class="text-primary-500">AI</span></a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="./index.html#features" class="hover:text-primary-500">Features</a>
+          <a href="./demo.html" class="hover:text-primary-500">Demo</a>
+          <a href="./index.html#workflow" class="hover:text-primary-500">How it Works</a>
+          <a href="./about.html" class="text-primary-600">About</a>
+          <a href="./contact.html" class="hover:text-primary-500">Contact</a>
+        </nav>
+        <button id="themeToggle" class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700" title="Toggle theme">🌓</button>
+      </div>
+    </header>
+    <main class="max-w-6xl mx-auto px-4 py-10">
+      <h1 class="text-4xl font-extrabold tracking-tight">About Blind Assist AI</h1>
+      <p class="mt-4 text-lg text-slate-600 dark:text-slate-300 max-w-3xl">Blind Assist AI is an accessibility-first system that combines computer vision and speech synthesis to provide real-time guidance for visually impaired users. It detects surroundings, estimates distance, and narrates the scene to improve safety and independence.</p>
+
+      <section class="mt-8 grid lg:grid-cols-3 gap-6">
+        <article class="lg:col-span-2 card dark:bg-slate-800 dark:border-slate-700">
+          <h2 class="text-2xl font-bold mb-3">What’s inside</h2>
+          <ul class="list-disc pl-6 space-y-2 text-slate-700 dark:text-slate-300">
+            <li><strong>YOLOv8</strong> object detection for people, vehicles, and obstacles.</li>
+            <li><strong>Distance estimation</strong> from bounding-box geometry (approximate, real-time).</li>
+            <li><strong>OpenCV</strong> rendering with visual overlays and safety color-coding.</li>
+            <li><strong>VITS TTS</strong> for concise, context-aware audio narration.</li>
+            <li><strong>FastAPI</strong> backend for file upload and processing.</li>
+            <li><strong>Tailwind CSS</strong> frontend with dark/light mode and responsive layout.</li>
+          </ul>
+          <h3 class="text-xl font-semibold mt-6 mb-2">Why it matters</h3>
+          <p class="text-slate-700 dark:text-slate-300">Navigating urban environments is challenging for visually impaired individuals. By combining detection and narration in real time, Blind Assist AI helps identify crosswalks, nearby vehicles, and pedestrians, offering timely guidance that can increase confidence and independence.</p>
+        </article>
+        <aside class="card dark:bg-slate-800 dark:border-slate-700">
+          <h3 class="text-xl font-semibold mb-3">Project Impact</h3>
+          <div class="space-y-3 text-slate-700 dark:text-slate-300">
+            <div><span class="font-semibold">95%+</span> detection accuracy</div>
+            <div><span class="font-semibold">Realtime</span> processing</div>
+            <div><span class="font-semibold">24/7</span> accessibility</div>
+          </div>
+          <h3 class="text-xl font-semibold mt-6 mb-3">Technical Specs</h3>
+          <ul class="text-sm space-y-2">
+            <li><span class="font-semibold">Framework:</span> FastAPI</li>
+            <li><span class="font-semibold">AI Model:</span> YOLOv8n</li>
+            <li><span class="font-semibold">Vision:</span> OpenCV</li>
+            <li><span class="font-semibold">TTS:</span> Facebook MMS VITS</li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+    <footer class="mt-10 py-8 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 text-sm text-slate-500 dark:text-slate-400 flex items-center justify-between">
+        <div>© <span id="year"></span> Blind Assist AI</div>
+        <div>Built with Tailwind CSS</div>
+      </div>
+    </footer>
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+

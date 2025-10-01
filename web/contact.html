@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact — Blind Assist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="font-poppins bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 antialiased">
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/70 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="./index.html" class="text-xl font-bold">Blind Assist <span class="text-primary-500">AI</span></a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="./index.html#features" class="hover:text-primary-500">Features</a>
+          <a href="./demo.html" class="hover:text-primary-500">Demo</a>
+          <a href="./index.html#workflow" class="hover:text-primary-500">How it Works</a>
+          <a href="./about.html" class="hover:text-primary-500">About</a>
+          <a href="./contact.html" class="text-primary-600">Contact</a>
+        </nav>
+        <button id="themeToggle" class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700" title="Toggle theme">🌓</button>
+      </div>
+    </header>
+    <div class="max-w-4xl mx-auto px-4 py-10">
+      <h1 class="text-3xl font-bold mt-2">Get In Touch</h1>
+      <div class="card mt-4 dark:bg-slate-800 dark:border-slate-700">
+        <form class="grid gap-3">
+          <div><label class="label">Name</label><input class="input" type="text" required></div>
+          <div><label class="label">Email</label><input class="input" type="email" required></div>
+          <div><label class="label">Message</label><textarea class="input min-h-[120px]" required></textarea></div>
+          <button class="btn-primary" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+    <footer class="mt-10 py-8 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 text-sm text-slate-500 dark:text-slate-400 flex items-center justify-between">
+        <div>© <span id="year"></span> Blind Assist AI</div>
+        <div>Built with Tailwind CSS</div>
+      </div>
+    </footer>
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+

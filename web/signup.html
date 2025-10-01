@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign Up — Blind Assist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script defer src="./auth.js"></script>
+  </head>
+  <body class="font-poppins bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+    <div class="min-h-screen flex items-center justify-center px-4">
+      <div class="w-full max-w-md card dark:bg-slate-800 dark:border-slate-700">
+        <h1 class="text-2xl font-extrabold mb-4">Create Account</h1>
+        <form id="signupForm" class="grid gap-3">
+          <div>
+            <label class="label">Email</label>
+            <input class="input" type="email" id="email" required />
+          </div>
+          <div>
+            <label class="label">Password</label>
+            <input class="input" type="password" id="password" required />
+          </div>
+          <button type="submit" class="btn-primary">Sign Up</button>
+        </form>
+        <div class="mt-4 grid gap-2">
+          <button id="googleSignIn" class="btn-secondary">Continue with Google</button>
+          <button id="githubSignIn" class="btn-secondary">Continue with GitHub</button>
+        </div>
+        <p class="mt-4 text-sm">Already have an account? <a class="text-primary-600" href="./signin.html">Sign in</a></p>
+      </div>
+    </div>
+  </body>
+  </html>
+
+

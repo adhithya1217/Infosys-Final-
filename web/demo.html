@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo — Blind Assist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="font-poppins bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/70 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="./index.html" class="text-xl font-bold">Blind Assist <span class="text-primary-500">AI</span></a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="./index.html#features" class="hover:text-primary-500">Features</a>
+          <a href="./demo.html" class="text-primary-600">Demo</a>
+          <a href="./index.html#workflow" class="hover:text-primary-500">How it Works</a>
+          <a href="./about.html" class="hover:text-primary-500">About</a>
+          <a href="./contact.html" class="hover:text-primary-500">Contact</a>
+        </nav>
+        <button id="themeToggle" class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700" title="Toggle theme">🌓</button>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-10">
+      <h1 class="text-3xl font-extrabold tracking-tight">Try the AI Demo</h1>
+      <p class="mt-2 text-slate-600 dark:text-slate-300">Upload a video and get the processed output with detections and narration on the same page.</p>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-6">
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <h4 class="text-base font-semibold mb-2">Video Input</h4>
+          <div class="upload-box">
+            <input id="videoInput" type="file" accept="video/*" class="sr-only" />
+            <label for="videoInput" class="upload-label">Upload Video</label>
+            <p class="text-xs text-slate-500 mt-2">mp4, mov, avi, mkv</p>
+          </div>
+          <video id="videoPreview" class="mt-3 w-full rounded-lg border border-slate-200 dark:border-slate-700 hidden" controls></video>
+          <div class="mt-3 flex gap-2">
+            <button id="processBtn" class="btn-primary">Process with AI</button>
+          </div>
+        </div>
+        <div class="card dark:bg-slate-800 dark:border-slate-700">
+          <h4 class="text-base font-semibold mb-2">AI Detection Results</h4>
+          <ul id="resultsList" class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            <li>• Upload a video and click Process to begin.</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mt-10 py-8 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 text-sm text-slate-500 dark:text-slate-400 flex items-center justify-between">
+        <div>© <span id="year"></span> Blind Assist AI</div>
+        <div>Built with Tailwind CSS</div>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+
